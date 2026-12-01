@@ -21,9 +21,12 @@ import aptkit.client
 import aptkit.enums
 
 import gi
+from gi.repository import GLib
+GLib.set_prgname("mintsources")
+
 gi.require_version('Gtk', '3.0')
 gi.require_version('XApp', '1.0')
-from gi.repository import Gtk, Gdk, Gio, GdkPixbuf, GLib, Pango, XApp
+from gi.repository import Gtk, Gdk, Gio, GdkPixbuf, Pango, XApp
 
 import aptsources.sourceslist
 import repolib
