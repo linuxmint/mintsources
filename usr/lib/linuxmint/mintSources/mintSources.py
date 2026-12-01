@@ -986,7 +986,7 @@ class Application(object):
 
         self.main_window.set_title(_("Software Sources"))
 
-        self.main_window.set_icon_name("software-sources")
+        self.main_window.set_icon_name("mintsources")
 
         self.scale = self.main_window.get_scale_factor()
 

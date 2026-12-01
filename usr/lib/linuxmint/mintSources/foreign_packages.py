@@ -113,7 +113,7 @@ class Foreign_Browser():
 
         self.window = self.builder.get_object("foreign_window")
         self.window.set_title(_("Foreign packages"))
-        self.window.set_icon_name("software-sources")
+        self.window.set_icon_name("mintsources")
         self.window.connect("destroy", Gtk.main_quit)
         self.builder.get_object("button_foreign_cancel").connect("clicked", Gtk.main_quit)
         self.action_button = self.builder.get_object("button_foreign_action")
