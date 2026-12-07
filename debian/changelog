@@ -1,3 +1,11 @@
+mintsources (2.4.10) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * Add set_prgname() to mintsources and the ppa browser.
+  * Rename the software-sources icon to mintsources
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 07 Dec 2026 14:37:29 +0000
+
 mintsources (2.4.9) adrien; urgency=medium
 
   [ Michael Webster ]
