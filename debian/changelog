@@ -1,3 +1,9 @@
+mintsources (2.4.11) adrien; urgency=medium
+
+  * l10n: Update files
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 13:37:17 +0000
+
 mintsources (2.4.10) adrien; urgency=medium
 
   [ Michael Webster ]
