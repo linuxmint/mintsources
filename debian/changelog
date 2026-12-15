@@ -1,3 +1,9 @@
+mintsources (2.4.12) adrien; urgency=medium
+
+  * postinst: Remove the mintSources __pycache__ folder
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 15 Dec 2026 16:44:40 +0000
+
 mintsources (2.4.11) adrien; urgency=medium
 
   * l10n: Update files
