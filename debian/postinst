@@ -1,0 +1,15 @@
+#!/bin/sh
+# postinst script
+# see: dh_installdeb(1)
+
+set -e
+
+case "$1" in
+    configure)
+        rm -rf /usr/lib/linuxmint/mintSources/__pycache__
+    ;;
+esac
+
+#DEBHELPER#
+
+exit 0
