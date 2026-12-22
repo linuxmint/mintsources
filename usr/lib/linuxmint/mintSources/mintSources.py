@@ -318,6 +318,15 @@ def expand_http_line(line, distro_codename):
     line = "deb %s %s %s" % ( repo, distro_codename, areas )
     return line
 
+def is_official_repo(uri):
+    uri = uri.removesuffix("/")
+    for entry in SourcesList().list:
+        if uri == entry.uri.removesuffix("/") and os.path.basename(entry.file) in ['official-package-repositories.list',
+                                                                                    'official-source-repositories.list',
+                                                                                    'official-dbgsym-repositories.list']:
+            return True
+    return False
+
 class CurlCallback:
     def __init__(self):
         self.contents = ''
@@ -1284,6 +1293,8 @@ class Application(object):
                     # parse gpg output for key id or fingerprint
                     key = r.search(message).group(1)
                     key = re.sub(r"\s", "", key)
+                    if is_official_repo(uri) or not uri.startswith("https://"):
+                        continue
                     # get key from keyserver
                     success = add_remote_key(key, path=key_path)
                     if not success:
