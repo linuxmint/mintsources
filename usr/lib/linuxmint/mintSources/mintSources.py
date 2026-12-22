@@ -1179,6 +1179,11 @@ class Application(object):
             if not keyring or not os.path.isfile(keyring):
                 continue
             cmd_stub.extend(["--keyring", keyring])
+        armored_keys = tempfile.TemporaryDirectory(prefix="mintsources-")
+        for key in glob.glob("%s*.asc" % trustedparts):
+            keyring = os.path.join(armored_keys.name, os.path.basename(key) + ".gpg")
+            subprocess.run(["gpg", "--dearmor", "-o", keyring, key])
+            cmd_stub.extend(["--keyring", keyring])
 
         # build repository list
         class RepositoryInfo():
@@ -1270,6 +1275,7 @@ class Application(object):
 
         if tempdir:
             tempdir.cleanup()
+        armored_keys.cleanup()
 
         self.main_window.get_window().set_cursor(None)
 
