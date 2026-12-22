@@ -1,3 +1,14 @@
+mintsources (2.4.3.2) adrien; urgency=medium
+
+  [ Clement Lefebvre ]
+  * Add missing keys: Only import keys for additional repos, and only with https
+  * Add missing keys: Check signatures with .asc keys too
+
+  [ Michael Webster ]
+  * Skip empty and missing keyrings when verifying repositories
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 13:37:10 +0000
+
 mintsources (2.4.3.1) adrien; urgency=medium
 
   * postinst: Remove the mintSources __pycache__ folder
