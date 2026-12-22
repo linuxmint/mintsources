@@ -1,3 +1,10 @@
+mintsources (2.4.13) adrien; urgency=medium
+
+  * Add missing keys: Only import keys for additional repos, and only with https
+  * Add missing keys: Check signatures with .asc keys too
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 13:36:39 +0000
+
 mintsources (2.4.12) adrien; urgency=medium
 
   * postinst: Remove the mintSources __pycache__ folder
