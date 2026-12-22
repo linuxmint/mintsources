@@ -1,3 +1,9 @@
+mintsources (2.2.9.3) adrien; urgency=medium
+
+  * Add missing keys: Only import keys for additional repos, and only with https
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 13:37:48 +0000
+
 mintsources (2.2.9.2) virginia; urgency=medium
 
   * Set a user agent when using pycurl
