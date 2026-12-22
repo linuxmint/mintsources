@@ -411,6 +411,16 @@ def repo_key_path(uri):
                 return source.signed_by
     return None
 
+def is_official_repo(uri):
+    uri = uri.removesuffix("/")
+    for source in repolib.sources.values():
+        for u in source.uris:
+            if uri == u.removesuffix("/") and source.file.name in ['official-package-repositories',
+                                                                   'official-source-repositories',
+                                                                   'official-dbgsym-repositories']:
+                return True
+    return False
+
 class CurlCallback:
     def __init__(self):
         self.contents = ''
@@ -1370,6 +1380,8 @@ class Application(object):
                     # parse gpg output for key id or fingerprint
                     key = r.search(message).group(1)
                     key = re.sub(r"\s", "", key)
+                    if is_official_repo(uri) or not uri.startswith("https://"):
+                        continue
                     # get key from keyserver
                     success = add_remote_key(key, path=key_path)
                     if not success:
